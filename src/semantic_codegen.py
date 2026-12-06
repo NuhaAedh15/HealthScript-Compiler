@@ -1,5 +1,5 @@
 from scanner import healthscript_scanner
-
+from pathlib import Path
 class SemanticCodeGenerator:
     def __init__(self):
         self.symbol_table = {}
@@ -175,8 +175,9 @@ class SemanticCodeGenerator:
 
 
 # Main execution
-with open("test.txt", "r") as file:
-    source_code = file.read()
+test_path = Path(__file__).resolve().parent.parent / "examples" / "test.txt"
+
+with open(test_path, "r", encoding="utf-8") as file:
 
 total, tokens, sym_table, lexical_errors = healthscript_scanner(source_code)
 
