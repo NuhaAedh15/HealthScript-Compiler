@@ -1,5 +1,5 @@
 import re
-
+from pathlib import Path
 def healthscript_scanner(source_code):
     tokens_list = [] 
     symbol_table = {}
@@ -100,8 +100,10 @@ if __name__ == '__main__':
  finish
  finish
     """
-    with open("test.txt","r") as file:
-      test_code=file.read()
+    test_path = Path(__file__).resolve().parent.parent / "examples" / "test.txt"
+
+    with open(test_path, "r", encoding="utf-8") as file:
+        test_code = file.read()
     
     total, tokens, sym_table, errors = healthscript_scanner(test_code)
     
