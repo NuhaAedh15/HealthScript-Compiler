@@ -1,29 +1,46 @@
-# HealthScript-Compiler
- A healthcare-focused programming language and compiler built in Python, featuring lexical analysis, LL(1) parsing, semantic analysis, and TAC generation.
+# HealthScript Compiler
+
+A healthcare-inspired programming language and compiler front-end developed in Python, featuring lexical analysis, recursive-descent parsing, semantic analysis, and intermediate code generation.
+
 ## Overview
-This project presents the design and implementation of a compiler front-end
-for a custom programming language called HealthScript.
-The compiler was developed in three phases: lexical analysis, syntax analysis,
-and semantic analysis with intermediate code generation.
-Python was used to implement the scanner, parser, semantic analyzer, and
-Three-Address Code (TAC) generator.
-The final system is capable of processing HealthScript programs, detecting
-errors, and generating structured intermediate code through a complete
-compiler front-end pipeline.
+
+HealthScript is a custom programming language developed as an academic compiler design project. It demonstrates the fundamental stages of compilation, from source code tokenization to Three-Address Code (TAC) generation.
+
 ## Features
-- Lexical Analysis
-- LL(1) Syntax Analysis
-- Recursive Descent Parsing
-- Semantic Analysis
-- Error Detection
-- Symbol Table Management
-- Three-Address Code (TAC) Generation
+
+- Lexical analysis using regular expressions
+- LL(1) recursive-descent parsing
+- Syntax error detection
+- Semantic analysis and type checking
+- Symbol table management
+- Three-Address Code (TAC) generation
+- Lexical and semantic error reporting
+
+## Compiler Architecture
+
+```mermaid
+flowchart TD
+    A[HealthScript Source Code] --> B[Lexical Analysis]
+    B --> C[Token Stream]
+    C --> D[Syntax Analysis]
+    D --> E[Parse Tree]
+    C --> F[Semantic Analysis and Code Generation]
+    A --> F
+    F --> G[Enhanced Symbol Table]
+    F --> H[Three-Address Code]
+```
+
 ## Technologies
-- Python
+
+- Python 3
 - Regular Expressions
 - Context-Free Grammars
 - LL(1) Parsing
+- Recursive Descent Parsing
+- Intermediate Code Generation
+
 ## Project Structure
+
 ```text
 HealthScript-Compiler/
 ├── src/
@@ -40,28 +57,88 @@ HealthScript-Compiler/
 ├── README.md
 └── .gitignore
 ```
+
 ## Compiler Phases
+
 ### Phase 1 — Lexical Analysis
-The scanner performs lexical analysis of HealthScript source code and converts the input into tokens used by the parser.
+
+Identifies keywords, identifiers, operators, literals, and delimiters while detecting lexical errors.
+
 ### Phase 2 — Syntax Analysis
-The parser performs LL(1) recursive-descent parsing according to the HealthScript grammar and detects syntax errors.
-### Phase 3 — Semantic Analysis and Intermediate Code Generation
-The semantic analyzer performs type checking, manages the symbol table, detects semantic errors, and generates Three-Address Code (TAC).
-## Example
-An example HealthScript program is available in:
+
+Uses recursive-descent parsing to validate program structure against the HealthScript grammar and display a parse tree.
+
+### Phase 3 — Semantic Analysis and Code Generation
+
+Performs semantic checks, manages an enhanced symbol table, and generates intermediate Three-Address Code.
+
+## Example Program
+
 ```text
-examples/test.txt
+start
+var int x;
+x = 5 + 3;
+Print x;
+finish
 ```
+
+### Verified Results
+
+| Compiler Stage | Result |
+|---|---|
+| Lexical Analysis | 15 lexemes identified |
+| Syntax Analysis | Parsing successful |
+| Semantic Analysis | No semantic errors |
+| Symbol Table | Generated successfully |
+| Intermediate Code | Generated successfully |
+
+### Generated Three-Address Code
+
+```text
+t1 = 5 + 3
+x = t1
+```
+
+### Enhanced Symbol Table
+
+| Identifier | Type | Scope |
+|---|---|---|
+| x | int | global |
+
 ## How to Run
-Make sure Python is installed, then run the compiler source files from the project directory.
+
+Requires Python 3. No external Python packages are required.
+
+Clone the repository:
+
 ```bash
-python src/scanner.py
-python src/parser.py
-python src/semantic_codegen.py
+git clone https://github.com/NuhaAedh15/HealthScript-Compiler.git
+cd HealthScript-Compiler
 ```
+
+Run each compiler phase:
+
+```bash
+python3 src/scanner.py
+python3 src/parser.py
+python3 src/semantic_codegen.py
+```
+
+To experiment with different HealthScript programs, modify `examples/test.txt`.
+
 ## Documentation
-Detailed documentation for each compiler phase is available in the `docs` directory:
-- Phase 1 — Lexical Analysis
-- Phase 2 — Syntax Analysis
-- Phase 3 — Semantic Analysis
-- Complete Compiler Project Report
+
+- [Complete Project Report](docs/COMPILERPROJECT.pdf)
+- [Phase 1 — Lexical Analysis](docs/Phase-1-Lexical-Analysis.pdf)
+- [Phase 2 — Syntax Analysis](docs/Phase-2-Syntax-Analysis.pdf)
+- [Phase 3 — Semantic Analysis](docs/Phase-3-Semantic-Analysis.pdf)
+
+## Project Status
+
+Educational compiler prototype developed to demonstrate compiler design principles. The included example has been tested successfully across all three stages. Further testing is required to validate all language constructs.
+
+## Academic Context
+
+Computer Science — Imam Mohammad Ibn Saud Islamic University (IMSIU).
+
+Developed as part of a compiler design course.
