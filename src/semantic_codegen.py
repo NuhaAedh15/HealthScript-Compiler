@@ -178,6 +178,7 @@ class SemanticCodeGenerator:
 test_path = Path(__file__).resolve().parent.parent / "examples" / "test.txt"
 
 with open(test_path, "r", encoding="utf-8") as file:
+    source_code = file.read()
 
 total, tokens, sym_table, lexical_errors = healthscript_scanner(source_code)
 
