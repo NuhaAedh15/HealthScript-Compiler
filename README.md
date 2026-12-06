@@ -139,6 +139,6 @@ Educational compiler prototype developed to demonstrate compiler design principl
 
 ## Academic Context
 
-Computer Science — Imam Mohammad Ibn Saud Islamic University (IMSIU).
+Computer Science 
 
 Developed as part of a compiler design course.
