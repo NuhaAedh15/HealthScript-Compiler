@@ -1,5 +1,5 @@
 from scanner import healthscript_scanner
-
+from pathlib import Path
 class Parser:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -278,7 +278,9 @@ class Parser:
             print(item)
 
 
-with open("test.txt", "r") as file:
+test_path = Path(__file__).resolve().parent.parent / "examples" / "test.txt"
+
+with open(test_path, "r", encoding="utf-8") as file:
     source_code = file.read()
 
 total, tokens, sym_table, lexical_errors = healthscript_scanner(source_code)
