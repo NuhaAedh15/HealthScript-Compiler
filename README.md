@@ -24,8 +24,7 @@ flowchart TD
     B --> C[Token Stream]
     C --> D[Syntax Analysis]
     D --> E[Parse Tree]
-    C --> F[Semantic Analysis and Code Generation]
-    A --> F
+    D --> F[Semantic Analysis and Code Generation]
     F --> G[Enhanced Symbol Table]
     F --> H[Three-Address Code]
 ```
@@ -49,6 +48,8 @@ HealthScript-Compiler/
 │   └── semantic_codegen.py
 ├── examples/
 │   └── test.txt
+├── tests/
+│   └── test_compiler.py
 ├── docs/
 │   ├── COMPILERPROJECT.pdf
 │   ├── Phase-1-Lexical-Analysis.pdf
@@ -70,7 +71,7 @@ Uses recursive-descent parsing to validate program structure against the HealthS
 
 ### Phase 3 — Semantic Analysis and Code Generation
 
-Performs semantic checks, manages an enhanced symbol table, and generates intermediate Three-Address Code.
+Checks declarations and expression types using the token stream, manages a global symbol table, and emits illustrative three-address code for assignments, I/O, conditionals and loops. Invalid input stops code generation.
 
 ## Example Program
 
@@ -78,11 +79,11 @@ Performs semantic checks, manages an enhanced symbol table, and generates interm
 start
 var int x;
 x = 5 + 3;
-Print x;
+print x;
 finish
 ```
 
-### Verified Results
+### Expected example results
 
 | Compiler Stage | Result |
 |---|---|
@@ -95,8 +96,9 @@ finish
 ### Generated Three-Address Code
 
 ```text
-t1 = 5 + 3
-x = t1
+%t1 = 5 + 3
+x = %t1
+print x
 ```
 
 ### Enhanced Symbol Table
@@ -124,7 +126,17 @@ python3 src/parser.py
 python3 src/semantic_codegen.py
 ```
 
-To experiment with different HealthScript programs, modify `examples/test.txt`.
+To experiment with a different program, edit `examples/test.txt` or pass a source file to any phase, for example `python3 src/semantic_codegen.py examples/test.txt`.
+
+## Tests
+
+Run the standard-library regression suite from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests cover tokenization, trailing syntax, arithmetic precedence, case-insensitive keywords, type checking, undeclared variables, control-flow labels and invalid input.
 
 ## Documentation
 
@@ -135,10 +147,8 @@ To experiment with different HealthScript programs, modify `examples/test.txt`.
 
 ## Project Status
 
-Educational compiler prototype developed to demonstrate compiler design principles. The included example has been tested successfully across all three stages. Further testing is required to validate all language constructs.
+Educational compiler front-end, not a production compiler or a clinical decision system. The parser recognizes function declarations and calls, but semantic analysis and code generation for functions are not implemented. Variable scope is global; the TAC is illustrative and is not executed. Boolean expressions use eager evaluation, and numeric checks are limited to static types and literal zero divisors. Other language constructs require further testing. The reports describe the original coursework; the implementation has since received maintenance fixes.
 
 ## Academic Context
 
-Computer Science 
-
-Developed as part of a compiler design course.
+Developed as a Computer Science compiler design course project.

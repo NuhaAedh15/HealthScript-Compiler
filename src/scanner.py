@@ -10,7 +10,7 @@ def healthscript_scanner(source_code):
     keywords = {
         "start", "finish", "if", "then", "else", "repeat", "while", "var", 
         "int", "float", "string", "bool", "do", "read", "print", "void", 
-        "return", "func", "and", "or", "not"
+        "return", "func", "and", "or", "not", "true", "false"
     }
     
     # Regular expressions for our tokens (Order is critical)
@@ -20,16 +20,16 @@ def healthscript_scanner(source_code):
         ('LINE_COMMENT',        r'//[^\n]*'),                   # // single line comment
         ('STRING',              r'"[^"\n]*"'),                  # "text inside quotes"
         ('UNTERMINATED_STRING', r'"[^"\n]*'),                   # catch missing end quote
-        ('MALFORMED_FLOAT',     r'[+-]?\d{9,}\.\d+'),           # Error: Float exceeding 8 digits
-        ('MALFORMED_INTEGER',   r'[+-]?\d{9,}'),                # Error: Integer exceeding 8 digits
-        ('FLOAT',               r'[+-]?\d{1,8}\.\d+'),          # numbers with decimals (max 8)
-        ('INTEGER',             r'[+-]?\d{1,8}'),               # normal numbers (max 8)
+        ('MALFORMED_FLOAT',     r'\d{9,}\.\d+'),           # Error: Float exceeding 8 digits
+        ('MALFORMED_INTEGER',   r'\d{9,}'),                # Error: Integer exceeding 8 digits
+        ('FLOAT',               r'\d{1,8}\.\d+'),          # numbers with decimals (max 8)
+        ('INTEGER',             r'\d{1,8}'),               # normal numbers (max 8)
         ('REL_OP',              r'==|!=|<=|>=|<|>'),            # relational operators
         ('ARITH_OP',            r'[\+\-\*/%\^=]'),              # math and assignment (=)
         ('DELIMITER',           r'[.\(\),\{\};:]'),             # brackets and punctuation
         ('IDENTIFIER',          r'[a-zA-Z][a-zA-Z0-9]*'),       # variable/function names
         ('NEWLINE',             r'\n'),                         # count line numbers
-        ('WHITESPACE',          r'[ \t]+'),                     # spaces and tabs
+        ('WHITESPACE',          r'[ \t\r]+'),                     # spaces and tabs
         ('UNKNOWN',             r'.'),                          # anything else is an error
     ]
     
@@ -91,16 +91,8 @@ def healthscript_scanner(source_code):
 
 # Testing the Scanner
 if __name__ == '__main__':
-    # Sample code with perfectly formatted syntax and deliberate lexical errors
-    test_code = """
- start
- var float temp = 36.5;
- if temp > 37 then
- print "Fever"; 
- finish
- finish
-    """
-    test_path = Path(__file__).resolve().parent.parent / "examples" / "test.txt"
+    import sys
+    test_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "examples" / "test.txt"
 
     with open(test_path, "r", encoding="utf-8") as file:
         test_code = file.read()
@@ -127,3 +119,4 @@ if __name__ == '__main__':
     else:
         for err in errors:
             print(err)
+        raise SystemExit(1)

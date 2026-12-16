@@ -9,7 +9,7 @@ class Parser:
     def current_token(self):
         if self.current < len(self.tokens):
             return self.tokens[self.current]
-        return ("EOF", -1, "EOF")
+        return ("EOF", self.tokens[-1][1] if self.tokens else 1, "EOF")
 
     def add_tree(self, text):
         self.tree.append(text)
@@ -39,6 +39,9 @@ class Parser:
         self.match("start")
         self.StmtList()
         self.match("finish")
+        if self.current_token()[0] != "EOF":
+            _, line, value = self.current_token()
+            raise SyntaxError(f"Syntax Error at line {line}: Unexpected trailing token '{value}'")
 
     def StmtList(self):
         self.add_tree("  <StmtList>")
@@ -278,24 +281,28 @@ class Parser:
             print(item)
 
 
-test_path = Path(__file__).resolve().parent.parent / "examples" / "test.txt"
+if __name__ == "__main__":
+    import sys
+    test_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "examples" / "test.txt"
 
-with open(test_path, "r", encoding="utf-8") as file:
-    source_code = file.read()
+    with open(test_path, "r", encoding="utf-8") as file:
+        source_code = file.read()
 
-total, tokens, sym_table, lexical_errors = healthscript_scanner(source_code)
+    total, tokens, sym_table, lexical_errors = healthscript_scanner(source_code)
 
-if lexical_errors:
-    print("Lexical errors found:")
-    for err in lexical_errors:
-        print(err)
-else:
-    parser_tokens = [(t[0], t[1], t[2]) for t in tokens]
-    parser = Parser(parser_tokens)
+    if lexical_errors:
+        print("Lexical errors found:")
+        for err in lexical_errors:
+            print(err)
+        raise SystemExit(1)
+    else:
+        parser_tokens = [(t[0], t[1], t[2]) for t in tokens]
+        parser = Parser(parser_tokens)
 
-    try:
-        parser.Program()
-        print("Parsing successful.")
-        parser.display_parse_tree()
-    except SyntaxError as e:
-        print(e)
+        try:
+            parser.Program()
+            print("Parsing successful.")
+            parser.display_parse_tree()
+        except SyntaxError as e:
+            print(e)
+            raise SystemExit(1)
